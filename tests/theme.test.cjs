@@ -109,7 +109,7 @@ const pages = {
   '/dropdowns/': `<!doctype html><html lang="tr"><head><meta charset="utf-8">${scripts}</head><body>${dropdownHeader}</body></html>`,
   '/execmap/rehberler/proof.html': '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>proof</title></head><body>proof</body></html>',
 };
-async function open(t, { locale = 'en-US', stored, pagefind = true, records = [] } = {}) {
+async function open(t, { locale = 'en-US', stored, pagefind = true, records = [], execmap, syscalls = [] } = {}) {
   const context = await browser.newContext({ locale, viewport: { width: 1280, height: 800 } });
   t.after(() => context.close());
   const page = await context.newPage();
@@ -128,7 +128,9 @@ async function open(t, { locale = 'en-US', stored, pagefind = true, records = []
         return { mergeIndex: async (url, options) => { window.mergedLanguage = options.language; }, search: async () => ({ results: [] }) };
       }` } : { status: 404, body: 'Unavailable' });
     } else if (pathname === '/execmap/search.json') {
-      await route.fulfill({ json: [{ title: 'English ELF proof', description: 'elfproof', text: 'elfproof', url: 'rehberler/proof.html', lang: 'en' }] });
+      await route.fulfill({ json: execmap ?? [{ title: 'English ELF proof', description: 'elfproof', text: 'elfproof', url: 'rehberler/proof.html', lang: 'en' }] });
+    } else if (pathname === '/syscall/search.json') {
+      await route.fulfill({ json: syscalls });
     } else if (pathname === '/search.json') {
       await route.fulfill({ json: records });
     } else if (pathname.endsWith('/search.json')) {
@@ -260,6 +262,46 @@ test('Enter before results settle opens the first real result, not a placeholder
   await page.waitForURL('**/execmap/rehberler/proof.html?highlight=elfproof');
   assert.deepEqual(errors, []);
 });
+
+for (const language of ['tr', 'en']) {
+  test(`exact syscall names lead ${language} search results, with translated snippets`, async t => {
+    const { page, errors } = await open(t, {
+      locale: language,
+      pagefind: language === 'en',
+      syscalls: ['mmap', 'pread64'].flatMap(name => ['en', 'tr'].map(lang => ({
+        title: `sys_${name}`, lang, type: 'syscall/', url: `?arch=x64&q=${name}`, description: `${lang} sys_${name}`,
+      }))),
+      execmap: [
+        { title: 'Memory guide', lang: 'en', url: 'rehberler/memory.html', text: 'Use mmap for mapping.' },
+        { title: 'Bellek rehberi', lang: 'tr', url: 'tr/rehberler/memory.html', text: 'Eşlemek için mmap kullanın.' },
+      ],
+      records: [
+        { title: 'Memory mapping', lang: 'en', url: '/en/page/mapping/', text: 'Learn mmap.', translation_key: 'mapping' },
+        { title: 'Belleği eşleme', lang: 'tr', url: '/bellek-esleme/', text: 'mmap kullanımı.', translation_key: 'mapping' },
+      ],
+    });
+    await page.goto(`http://console-contract.test/solo/?lang=${language}`);
+    await page.locator('[data-console-search]').click();
+    const dialog = page.locator('dialog');
+    const input = dialog.locator('input');
+    const links = dialog.locator('li > a');
+    const prefix = language === 'tr' ? 'tr/' : '';
+    await input.fill('mmap');
+    await dialog.locator(`a[href$="/syscall/${prefix}call/mmap/"]`).waitFor();
+    assert.equal(new URL(await links.first().getAttribute('href')).pathname, `/syscall/${prefix}call/mmap/`);
+    assert.equal(await links.nth(1).locator('mark').textContent(), 'mmap');
+    assert.equal(await dialog.locator('a[href*="rehberler/memory.html"]').count(), 1);
+    assert.equal(await links.nth(1).getAttribute('lang'), language);
+    if (language === 'tr') {
+      assert.equal(await dialog.locator('a[href*="/bellek-esleme/"]').count(), 1);
+      assert.equal(await dialog.locator('a[href*="/en/page/mapping/"]').count(), 0);
+    }
+    await input.fill('pread64');
+    await dialog.locator(`a[href$="/syscall/${prefix}call/pread64/"]`).waitFor();
+    assert.equal(new URL(await links.first().getAttribute('href')).pathname, `/syscall/${prefix}call/pread64/`);
+    assert.deepEqual(errors, []);
+  });
+}
 
 test('focused results show an outline, copy feedback is announced and reduced motion is honoured', async t => {
   const { page, errors } = await open(t);

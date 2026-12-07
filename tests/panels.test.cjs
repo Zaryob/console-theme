@@ -191,11 +191,13 @@ for (const touch of [true, false]) {
     assert.equal(await search.evaluate(e => e.querySelector('kbd').getAttribute('aria-hidden')), 'true');
     // The include's own text (no vocabulary loaded here): the visual "/" stays out of the name.
     assert.equal(await search.ariaSnapshot(), '- button "Ara — Zaryob içerikleri"');
-    assert.deepEqual(await shown(), touch ? [] : ['/', '/ search Tab navigate', '/', 'Tab']);
+    // The search button names Ctrl/⌘ K on every site; which of the two depends on the platform.
+    const header = await p.evaluate(() => /Mac|iPhone|iPad|iPod/.test(navigator.userAgentData?.platform || navigator.platform || '') ? '⌘K' : 'Ctrl K');
+    assert.deepEqual(await shown(), touch ? [] : [header, '/ search Tab navigate', '/', 'Tab']);
     await search.click();
     const close = p.locator('dialog[open] [data-search-close]');
     assert.equal(await close.getAttribute('aria-label'), 'Close search');
     assert.equal((await close.innerText()).trim(), touch ? 'Close' : 'Esc / Close');
-    assert.deepEqual(await shown(), touch ? [] : ['/', '/ search Tab navigate', '/', 'Tab', 'Esc /']);
+    assert.deepEqual(await shown(), touch ? [] : [header, '/ search Tab navigate', '/', 'Tab', 'Esc /']);
   });
 }

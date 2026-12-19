@@ -146,10 +146,10 @@ test('the toggle and fade follow language and theme, and resizing rechecks overf
   assert.equal(long.toggle.text, '↔ sar');
   assert.equal(long.toggle.label, 'Uzun satırları sar');
   const light = long.fadeColor;
-  assert.match(light, /rgb\(238, 236, 229\)/, light);
+  assert.match(light, /rgb\(236, 238, 240\)/, light);
   await page.evaluate(() => { document.documentElement.dataset.theme = 'dark'; });
   [long] = await state(page);
-  assert.match(long.fadeColor, /rgb\(32, 36, 43\)/, long.fadeColor);
+  assert.match(long.fadeColor, /rgb\(21, 24, 27\)/, long.fadeColor);
   await page.setViewportSize({width: 1900, height: 844});
   await page.evaluate(() => { document.querySelector('main').style.maxWidth = 'none'; document.getElementById('long').querySelector('code').textContent = 'short_again();'; });
   await page.waitForTimeout(300);

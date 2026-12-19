@@ -12,11 +12,12 @@ Zaryob sitelerinin paylaştığı, terminal görünümlü ortak konsol arayüzü
 
 ## Genel bakış
 
-Konsol teması bütün siteleri kehribar/VT100 tarzı eski terminal görünümünde birleştirir:
+Konsol teması bütün siteleri nötr, düz bir terminal paletinde her siteye tek bir renkle birleştirir:
 * **IBM Plex Mono:** kod, başlıklar, istemler ve veri tabloları.
 * **IBM Plex Sans:** uzun metinler ve yazılar.
 * **Terminal istemiyle gezinme:** `zaryob:~$` açılır proje seçicisi.
-* **Açık / koyu tema:** Sistem, Koyu (`#171a1f` / `#e2b56f`) ve Açık (`#f5f3ed` / `#815310`).
+* **Açık / koyu tema:** Sistem, Koyu (`#0c0e10` zemin / `#4fd389` vurgu) ve Açık (`#f6f7f8` / `#0a733f`).
+* **Her siteye tek vurgu rengi:** Ana site `#0a733f`/`#4fd389`, Kılavuzlar `#1a5fc8`/`#6aa8ff`, Syscall `#b1287a`/`#f07ac0`, Pin Atlas `#0a716a`/`#45d3c6`, Execmap `#c4271c`/`#ff7a6b`, Wire `#6a3fc1`/`#b29bff` (açık / koyu).
 * **İki dilli arayüz denetimleri:** İngilizce ve Türkçe (`i18n.js`).
 * **Arama penceresi:** her yerde çalışan `/` kısayolu, Pagefind desteğiyle.
 
@@ -225,7 +226,7 @@ regresyon matrisi Execmap ve Wire’ı da kapsar (18 sayfa türü × 5 genişlik
 boyutu). Bu komutların hiçbiri bir siteyi yayımlamaz.
 
 Favicon politikası: her sitenin aynı tarzda kendi SVG simgesi vardır (64×64,
-4px köşe yarıçapı, `#171a1f` zemin, `#e2b56f` çizgi): Ana site dalga, Kılavuzlar
+4px köşe yarıçapı, `#0c0e10` zemin, sitenin kendi vurgu rengi çizgi): Ana site dalga, Kılavuzlar
 açık kitap, Execmap komut istemi, Wire paket alanları, Syscall kullanıcı/çekirdek
 sınırını geçen ok, Pin Atlas bacaklı yonga. Ana site ayrıca `favicon.ico` ve
 dokunmatik simgeler sunar. Kılavuzlar'ın kök

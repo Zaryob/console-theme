@@ -12,11 +12,12 @@ The shared terminal-styled console interface for the Zaryob suite:
 
 ## Overview
 
-The console theme unifies all sites under an amber/VT100 retro terminal aesthetic with:
+The console theme unifies all sites under a neutral, flat terminal palette with one colour per site:
 * **IBM Plex Mono** for code, headings, prompts, and data tables.
 * **IBM Plex Sans** for long-form prose and articles.
 * **Terminal prompt navigation:** `zaryob:~$` dropdown project switcher.
-* **Light / Dark theme toggle:** System, Dark (`#171a1f` / `#e2b56f`), and Light (`#f5f3ed` / `#815310`).
+* **Light / Dark theme toggle:** System, Dark (`#0c0e10` paper / `#4fd389` accent), and Light (`#f6f7f8` / `#0a733f`).
+* **One accent per site:** Home `#0a733f`/`#4fd389`, Guides `#1a5fc8`/`#6aa8ff`, Syscall `#b1287a`/`#f07ac0`, Pin Atlas `#0a716a`/`#45d3c6`, Execmap `#c4271c`/`#ff7a6b`, Wire `#6a3fc1`/`#b29bff` (light / dark).
 * **Bilingual UI controls:** English and Turkish localizations (`i18n.js`).
 * **Search dialog:** Global `/` shortcut with Pagefind support.
 
@@ -230,7 +231,7 @@ regression matrix includes Execmap and Wire (18 page types × 5 widths × 2 text
 No site is published by these commands.
 
 Favicon policy: every site has its own SVG icon in one style (64×64, 4px
-corner radius, `#171a1f` ground, `#e2b56f` line): Home a wave, Guides an open
+corner radius, `#0c0e10` ground, the site's own accent as the line): Home a wave, Guides an open
 book, Execmap a prompt, Wire packet fields, Syscall an arrow crossing the
 user/kernel boundary, Pin Atlas a chip with pins. Home also ships
 `favicon.ico` and touch icons. Guides root titles omit a repeated site name.

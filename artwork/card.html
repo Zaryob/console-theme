@@ -5,12 +5,11 @@
 @font-face { font-family: "Plex Mono"; font-weight: 400; src: url("../assets/console/fonts/IBMPlexMono-Regular.woff2") format("woff2"); }
 @font-face { font-family: "Plex Mono"; font-weight: 500; src: url("../assets/console/fonts/IBMPlexMono-Medium.woff2") format("woff2"); }
 @font-face { font-family: "Plex Sans"; font-weight: 400; src: url("../assets/console/fonts/IBMPlexSans-Regular.woff2") format("woff2"); }
-:root { --paper:#0c0e10; --surface:#15181b; --ink:#d9dee3; --muted:#8f99a3; --line:#2a3036; --accent:#4fd389; --green:#5ee08f; --red:#ff7a6b; --blue:#6aa8ff; }
+:root { --paper:#0c0e10; --surface:#15181b; --ink:#d9dee3; --muted:#8f99a3; --line:#2a3036; --accent:#9ecfae; --green:#5ee08f; --red:#ff7a6b; --blue:#6aa8ff; }
 * { box-sizing: border-box; margin: 0; }
 body { width: 1200px; height: 630px; overflow: hidden; background: var(--paper); color: var(--ink); font-family: "Plex Mono", monospace; }
 .card { position: relative; width: 1200px; height: 630px; padding: 56px 64px; display: grid; grid-template-columns: 1fr 470px; grid-template-rows: auto 1fr auto; gap: 0 56px;
   background: var(--paper); }
-.card::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--paper) 0%, rgba(12,14,16,.94) 55%, rgba(12,14,16,.78) 100%); }
 .card::after { content: ""; position: absolute; inset: 20px; border: 1px solid var(--line); pointer-events: none; }
 .card > * { position: relative; }
 .prompt { grid-column: 1 / -1; font-size: 28px; font-weight: 500; color: var(--ink); letter-spacing: .01em; }
@@ -32,20 +31,22 @@ h1.long { font-size: 54px; }
 </style></head><body><div class="card" id="card"></div>
 <script>
 const cards = {
-  'home-tr': { accent: '#4fd389', path: '~', title: 'Süleyman Poyraz', sub: 'Sistem yazılımı, C++ ve Linux üzerine yazılar, kılavuzlar ve araçlar.', url: 'zaryob.github.io', head: ['ls -F', '~'],
+  'home-tr': { accent: '#9ecfae', path: '~', title: 'Süleyman Poyraz', sub: 'Sistem yazılımı, C++ ve Linux üzerine yazılar, kılavuzlar ve araçlar.', url: 'zaryob.github.io', head: ['ls -F', '~'],
     body: `<i>$</i> ls -F\n<b>yazilar/</b>      <b>kilavuzlar/</b>\n<b>syscall/</b>      <b>pin-atlas/</b>\n<b>execmap/</b>      about.txt\n\n<i>$</i> cat about.txt\nyazılım mühendisi\n<i># kod, sistemler, öğrenme notları</i>` },
-  'home-en': { accent: '#4fd389', path: '~', title: 'Süleyman Poyraz', sub: 'Writing, guides and tools on system software, C++ and Linux.', url: 'zaryob.github.io/en', head: ['ls -F', '~'],
+  'home-en': { accent: '#9ecfae', path: '~', title: 'Süleyman Poyraz', sub: 'Writing, guides and tools on system software, C++ and Linux.', url: 'zaryob.github.io/en', head: ['ls -F', '~'],
     body: `<i>$</i> ls -F\n<b>posts/</b>        <b>guides/</b>\n<b>syscall/</b>      <b>pin-atlas/</b>\n<b>execmap/</b>      about.txt\n\n<i>$</i> cat about.txt\nsoftware engineer\n<i># code, systems, learning notes</i>` },
-  'kilavuzlar-tr': { accent: '#6aa8ff', path: '~/kilavuzlar', title: 'Kılavuzlar', sub: 'C++, Docker, Linux ve sanallaştırma için sınanmış, adım adım uygulama notları.', url: 'zaryob.github.io/kilavuzlar', head: ['tree -L 1', '~/kilavuzlar'],
+  'kilavuzlar-tr': { accent: '#82b4ff', path: '~/kilavuzlar', title: 'Kılavuzlar', sub: 'C++, Docker, Linux ve sanallaştırma için sınanmış, adım adım uygulama notları.', url: 'zaryob.github.io/kilavuzlar', head: ['tree -L 1', '~/kilavuzlar'],
     body: `<i>$</i> tree -L 1\n.\n├── <b>cpp/</b>\n├── <b>docker/</b>\n├── <b>emacs/</b>\n├── <b>linux/</b>\n├── <b>sanallastirma/</b>\n└── <b>vim/</b>` },
-  'kilavuzlar-en': { accent: '#6aa8ff', path: '~/kilavuzlar', title: 'Guides', sub: 'Tested, step-by-step notes on C++, Docker, Linux and virtualisation.', url: 'zaryob.github.io/kilavuzlar/en', head: ['tree -L 1', '~/kilavuzlar'],
+  'kilavuzlar-en': { accent: '#82b4ff', path: '~/kilavuzlar', title: 'Guides', sub: 'Tested, step-by-step notes on C++, Docker, Linux and virtualisation.', url: 'zaryob.github.io/kilavuzlar/en', head: ['tree -L 1', '~/kilavuzlar'],
     body: `<i>$</i> tree -L 1\n.\n├── <b>cpp/</b>\n├── <b>docker/</b>\n├── <b>emacs/</b>\n├── <b>linux/</b>\n├── <b>sanallastirma/</b>\n└── <b>vim/</b>` },
-  'syscall': { accent: '#f07ac0', path: '~/syscall', title: 'Linux System Call Reference', long: true, sub: 'Numbers, C signatures and calling conventions for every architecture, from kernel sources.', url: 'zaryob.github.io/syscall', head: ['x86-64', 'syscall table'],
+  'syscall': { accent: '#7fd3d9', path: '~/syscall', title: 'Linux System Call Reference', long: true, sub: 'Numbers, C signatures and calling conventions for every architecture, from kernel sources.', url: 'zaryob.github.io/syscall', head: ['x86-64', 'syscall table'],
     body: `<i> nr  name      rdi   rsi   rdx</i>\n  <b>0</b>  read      fd    buf   count\n  <b>1</b>  write     fd    buf   count\n  <b>9</b>  mmap      addr  len   prot\n <b>59</b>  execve    path  argv  envp\n<b>257</b>  openat    dfd   path  flags\n\n<i>mov</i>  eax, 257    <i>; openat</i>\n<i>syscall</i>` },
-  'pin-atlas': { accent: '#45d3c6', path: '~/pin-atlas', title: 'Pin Atlas', sub: 'Source-verified pinouts and a wiring planner for boards and chips.', url: 'zaryob.github.io/pin-atlas', head: ['Raspberry Pi', '40-pin header'],
+  'pin-atlas': { accent: '#b3aaf0', path: '~/pin-atlas', title: 'Pin Atlas', sub: 'Source-verified pinouts and a wiring planner for boards and chips.', url: 'zaryob.github.io/pin-atlas', head: ['Raspberry Pi', '40-pin header'],
     body: `        <s>3V3</s>  <i> 1 ● ● 2 </i>  <s>5V</s>\n<em>SDA1</em>  <u>GPIO2</u>  <i> 3 ● ● 4 </i>  <s>5V</s>\n<em>SCL1</em>  <u>GPIO3</u>  <i> 5 ● ● 6 </i>  GND\n      <u>GPIO4</u>  <i> 7 ● ● 8 </i>  <u>GPIO14</u> <em>TXD</em>\n        GND  <i> 9 ● ● 10</i>  <u>GPIO15</u> <em>RXD</em>\n     <u>GPIO17</u>  <i>11 ● ● 12</i>  <u>GPIO18</u> <em>PWM0</em>\n     <u>GPIO27</u>  <i>13 ● ● 14</i>  GND` },
-  'execmap': { accent: '#ff7a6b', path: '~/execmap', title: 'execmap', sub: 'Follow Linux programs from file to memory: ELF, loading and runtime, with hands-on labs.', url: 'zaryob.github.io/execmap', head: ['readelf -lW', './sample'],
+  'execmap': { accent: '#ff9d92', path: '~/execmap', title: 'execmap', sub: 'Follow Linux programs from file to memory: ELF, loading and runtime, with hands-on labs.', url: 'zaryob.github.io/execmap', head: ['readelf -lW', './sample'],
     body: `<i>$</i> readelf -lW ./sample\n<i>Type     Offset   Flg</i>\n<b>PHDR</b>     0x000040 R\n<b>INTERP</b>   0x000318 R\n<b>LOAD</b>     0x000000 R\n<b>LOAD</b>     0x001000 R E\n<b>LOAD</b>     0x002000 R\n<b>LOAD</b>     0x002db8 RW\n<b>DYNAMIC</b>  0x002dc8 RW` },
+  'wire': { accent: '#f08ab8', path: '~/wire', title: 'wire', sub: 'Network protocol headers, bit by bit: every field checked against its RFC or standard.', url: 'zaryob.github.io/wire', head: ['udp.json', 'RFC 768'],
+    body: `<i>offset  bytes</i>\n<b>0000</b>    d4 31 00 35 00 2c 1a 7b\n\n<i># UDP header, 8 bytes</i>\nsrc port   <b>d4 31</b>  54321\ndst port   <b>00 35</b>  53\nlength     <b>00 2c</b>  44\nchecksum   <b>1a 7b</b>` },
 };
 const key = new URLSearchParams(location.search).get('card') || 'home-tr';
 const c = cards[key];

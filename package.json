@@ -9,7 +9,7 @@
     "test:console": "node --test tests/*.test.cjs"
   },
   "devDependencies": {
-    "playwright": "1.65.0"
+    "playwright": "1.66.1"
   },
   "engines": {
     "node": ">=22"
